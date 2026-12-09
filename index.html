@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%BB%3C/text%3E%3C/svg%3E" />
 <title>Silent Night (Requiem) — string quintet in Walzer</title>
+<meta name="version" content="v2-stabbing-pizzicato" />
 <script>
   // Page-side workaround (Walzer itself is unchanged): some FluidR3 violin/viola MP3 zones decode
   // a hair past full scale, and Walzer 0.2.0's engine rejects any sample outside -1..1
@@ -48,7 +49,7 @@
 <body>
 <main>
   <h1>Silent Night (Requiem)</h1>
-  <p class="sub">Franz Gruber, arranged for string quintet (Violin I, Violin II, Viola, Cello, Double Bass) from David Lucas's nylon-guitar duet, with the drama of Verdi's Requiem · C major, 6/8, ♩ = 66 · 56 bars, about 2½ minutes</p>
+  <p class="sub">Franz Gruber, arranged for string quintet (Violin I, Violin II, Viola, Cello, Double Bass) from David Lucas's nylon-guitar duet, with the drama of Verdi's Requiem · C major, 6/8, ♩ = 66 · 56 bars, about 2½ minutes · <span id="ver">v2: stabbing pizzicato cello &amp; bass arpeggios</span></p>
   <div class="player">
     <div class="row">
       <button id="play">▶ Play</button>
@@ -60,9 +61,9 @@
     <div id="status" role="status">Press Play (the first play downloads about 5 MB of string samples).</div>
   </div>
   <ul class="notes">
-    <li><b>Intro (bars 1–4):</b> the "Silent night" motif in C minor over cello tremolo: Cm – A♭ – D♭/F (Neapolitan) – G7♭9.</li>
-    <li><b>Verse 1 (5–28):</b> hushed and exactly as in the duet: Violin I sings the melody, the viola plays the duet's rolling accompaniment, the cello its bass line; a minor-plagal "Amen" (Fm/C) at the end.</li>
-    <li><b>Verse 2 (29–52):</b> Violin I an octave higher, cello tremolo and a throbbing bass pedal; A minor, A♭maj7, A7♭9, D7, E♭dim7 and G7♭9 darken the harmony as it swells to a high E at "Sleep in heavenly peace".</li>
+    <li><b>Intro (bars 1–4):</b> the "Silent night" motif in C minor over stabbing pizzicato cello and bass arpeggios: Cm – A♭ – D♭/F (Neapolitan) – G7♭9.</li>
+    <li><b>Verse 1 (5–28):</b> hushed and exactly as in the duet: Violin I sings the melody, the viola plays the duet's rolling accompaniment, and the cello and double bass add only gentle pizzicato downbeat stabs (with a soft off-beat cello answer in the second half); a minor-plagal "Amen" (Fm/C) at the end.</li>
+    <li><b>Verse 2 (29–52):</b> Violin I an octave higher, driven by stabbing pizzicato arpeggios in the cello and double bass (root – 5th – octave – 10th, with the bass doubling the root an octave below and answering off the beat); A minor, A♭maj7, A7♭9, D7, E♭dim7 and G7♭9 darken the harmony as it swells to a high E at "Sleep in heavenly peace".</li>
     <li><b>Coda (53–56):</b> the opening motif again, a minor-iv sigh (A♭→G) and a pianissimo C major chord.</li>
   </ul>
   <details>
@@ -73,7 +74,7 @@
 </main>
 <script type="module">
   import { play } from "walzerjs";
-  import piece from "./song.js";
+  import piece from "./song.js?v=2";
 
   const $ = (id) => document.getElementById(id);
   const button = $("play"), status = $("status"), progress = $("progress"), section = $("section");
@@ -81,7 +82,7 @@
   const sections = [[0, "Intro — the omen"], [4, "Verse 1 — hushed, as in the duet"], [28, "Verse 2 — Requiem"], [44, "Climax"], [52, "Coda — pianissimo"]];
   let player, frame;
 
-  fetch("./song.js").then((r) => r.text()).then((t) => { $("code").textContent = t; });
+  fetch("./song.js?v=2").then((r) => r.text()).then((t) => { $("code").textContent = t; });
   $("copy").onclick = async () => {
     await navigator.clipboard.writeText($("code").textContent);
     $("copy").textContent = "Copied — paste it into the editor";

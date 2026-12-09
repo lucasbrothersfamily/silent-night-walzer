@@ -3,8 +3,9 @@
 // same key (C major), 6/8 meter, quarter = 66, the duet's melody, its chords and its
 // rolling "bass-3rd-octave" eighth-note accompaniment (now in the viola).
 // One Walzer bar = one 6/8 bar = six eighth-note steps (bpm 88 -> quarter note = 66).
+// v2: cello and double bass rewritten as short, accented, stabbing arpeggios.
 // Form: Intro "omen" (4 bars, Cm - Ab - Db/F (Neapolitan) - G7b9) | Verse 1, hushed, as the duet (24) |
-//       Verse 2, Requiem: darker chords, cello tremolo, climax on a high E (24) |
+//       Verse 2, Requiem: darker chords, stabbing cello/bass arpeggios, climax on a high E (24) |
 //       Coda, minor-plagal sigh to a pianissimo C major chord (4).  56 bars, about 2:33.
 import { curve, note, song, stack } from "walzerjs";
 
@@ -66,34 +67,35 @@ const va = line(
   ["c5", "d5@3 c5@3", "g4", "~"],
 );
 
-// ---------- Cello: the duet's bass line (verse 1), tremolo in the intro and verse 2 ----------
-const vcLegato = line(
-  rest(4),
-  [ "c3","c3","c3","c3","b2","g2","c3","c3","f2","a2","c3","c3",
-    "f2","a2","c3","c3","g2","g2","c3","c3","c3","g2","c3","c3" ],
-  rest(24),
-  ["c3", "c3", "c3", "~"],
-);
-const t = (n) => `${n}!6`;                            // six eighths, each played as 4 tremolo strokes
-const vcTremolo = line(
-  [t("c3"), t("ab2"), t("f2"), t("g2")],
-  rest(24),
-  [ t("c3"), t("c3"), t("c3"), t("a2"), t("b2"), t("g2"), t("a2"), t("ab2"),
-    t("f2"), t("d3"), t("g2"), t("e2"), t("d3"), t("f#2"),
-    t("g2"), "c3!4 eb3!2", t("d3"), t("g2"), t("ab2"), t("g2"),
-    t("c3"), t("g2"), t("c3"), t("c3") ],
-  rest(4),
-).replaceAll("~", "~!6");
+// ---------- Cello + Double bass: stabbing arpeggios (v2) ----------
+// Short, accented chord-tone stabs. Intro, verse 2 and climax: cello plays
+// root - 5th - octave - (rest) - 10th (= the third, an octave up) - (rest);
+// the double bass doubles the root an octave lower on the downbeat and answers
+// with the octave on the second dotted-quarter beat, so the two interlock.
+// Verse 1: gentle, sparse pizzicato-like stabs on the downbeat only, with a soft
+// off-beat answer from the cello in the second half. Coda: a few soft stabs, then silence.
 
-// ---------- Double bass: the root an octave lower; sparse, then a throbbing pedal ----------
-const db = line(
-  ["c2", "ab1", "f1", "g1"],
-  [ "c2","~","~","~","~","g1","c2","~","f1","~","c2","~",
-    "f1","~","c2","~","g1","~","c2","~","~","g1","c2","~" ],
-  [ "c2","c2","c2","a1","b1","g1","a1","ab1","f1","d2","g1","e1",
-    "d2","f#1","g1","c2@4 eb2@2","d2","g1","ab1","g1","c2","g1","c2","c2" ],
-  ["c2", "c2", "c2", "~"],
+const vc = line(
+  "c3 g3 c4 ~ eb4 ~", "ab2 eb3 ab3 ~ c4 ~", "f2 ab2 db3 ~ f3 ~", "g2 d3 g3 ~ b3 ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~",
+  "b2 ~ ~ ~ ~ ~", "g2 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "f2 ~ ~ ~ ~ ~", "a2 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~",
+  "f2 ~ ~ ~ ~ ~", "a2 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ~ ~ ~", "g2 ~ ~ d3 ~ ~", "g2 ~ ~ d3 ~ ~", "c3 ~ ~ g3 ~ ~", "c3 ~ ~ g3 ~ ~",
+  "c3 ~ ~ g3 ~ ~", "g2 ~ ~ d3 ~ ~", "c3 ~ ~ g3 ~ ~", "c3 ~ ~ g3 ~ ~", "c3 g3 c4 ~ e4 ~", "c3 g3 c4 ~ e4 ~", "c3 g3 c4 ~ e4 ~", "a2 e3 a3 ~ c4 ~",
+  "b2 d3 g3 ~ b3 ~", "g2 d3 g3 ~ b3 ~", "a2 e3 a3 ~ c4 ~", "ab2 eb3 ab3 ~ c4 ~", "f2 c3 f3 ~ a3 ~", "d3 a3 d4 ~ f4 ~", "g2 d3 g3 ~ b3 ~", "e2 g2 bb2 ~ c#3 ~",
+  "d3 a3 d4 ~ f4 ~", "f#2 a2 c3 ~ d3 ~", "g2 d3 g3 ~ b3 ~", "c3 g3 c4 ~ eb3 ~", "d3 a3 d4 ~ f4 ~", "g2 d3 g3 ~ b3 ~", "ab2 eb3 ab3 ~ c4 ~", "g2 d3 g3 ~ b3 ~",
+  "c3 g3 c4 ~ e4 ~", "g2 d3 g3 ~ b3 ~", "c3 g3 c4 ~ eb4 ~", "c3 g3 c4 ~ e4 ~", "c3 ~ ~ ~ ~ ~", "c3 ~ ~ ab2 ~ ~", "c3", "~",
 );
+const db = line(
+  "c2 ~ ~ c3 ~ ~", "ab1 ~ ~ ab2 ~ ~", "f1 ~ ~ f2 ~ ~", "g1 ~ ~ g2 ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~",
+  "b1 ~ ~ ~ ~ ~", "g1 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "f1 ~ ~ ~ ~ ~", "a1 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~",
+  "f1 ~ ~ ~ ~ ~", "a1 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "g1 ~ ~ ~ ~ ~", "g1 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~",
+  "c2 ~ ~ ~ ~ ~", "g1 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ c3 ~ ~", "c2 ~ ~ c3 ~ ~", "c2 ~ ~ c3 ~ ~", "a1 ~ ~ a2 ~ ~",
+  "b1 ~ ~ b2 ~ ~", "g1 ~ ~ g2 ~ ~", "a1 ~ ~ a2 ~ ~", "ab1 ~ ~ ab2 ~ ~", "f1 ~ ~ f2 ~ ~", "d2 ~ ~ d3 ~ ~", "g1 ~ ~ g2 ~ ~", "e1 ~ ~ e2 ~ ~",
+  "d2 ~ ~ d3 ~ ~", "f#1 ~ ~ f#2 ~ ~", "g1 ~ ~ g2 ~ ~", "c2 ~ ~ eb2 ~ ~", "d2 ~ ~ d3 ~ ~", "g1 ~ ~ g2 ~ ~", "ab1 ~ ~ ab2 ~ ~", "g1 ~ ~ g2 ~ ~",
+  "c2 ~ ~ c3 ~ ~", "g1 ~ ~ g2 ~ ~", "c2 ~ ~ c3 ~ ~", "c2 ~ ~ c3 ~ ~", "c2 ~ ~ ~ ~ ~", "c2 ~ ~ ~ ~ ~", "c2", "~",
+);
+
+// Accents: strong on the downbeat and on the off-beat stab (4th eighth).
+const stabAccent = "1 .55 .75 1 .8 .5";
 
 // ---------- Dynamics: one level per bar (curve eases between them) ----------
 const dynamics = [
@@ -112,13 +114,12 @@ const bowed = (p) => p.adsr(0.12, 0.3, 0.9, 0.9).velocity(dyn);
 const violin1 = bowed(note(v1).sound("gm_violin")).vib(5.5, 0.12).gain(0.9).pan(0.22);
 const violin2 = bowed(note(v2).sound("gm_violin")).gain(0.6).pan(0.38);
 const viola = bowed(note(va).sound("gm_viola")).gain(0.62).pan(0.6);
-const cello = stack(
-  bowed(note(vcLegato).sound("gm_cello")).gain(0.7),
-  note(vcTremolo).ply(4).sound("gm_cello").adsr(0.01, 0.05, 0.8, 0.08)
-    .velocity(dyn).humanize(0.2).gain(0.45),
-).pan(0.76);
-const bass = bowed(note(db).sound("gm_contrabass")).tremolo(5, 0.25)
-  .lpf(1800).gain(0.75).pan(0.55);
+// Short, dry stabs: fast attack, quick decay, almost no sustain, short release.
+const stab = (p) => p.adsr(0.002, 0.3, 0.25, 0.15).gate(0.8);
+const cello = stab(note(vc).sound("gm_pizzicato_strings")).accent(stabAccent).velocity(dyn)
+  .hpf(60).gain(1.25).pan(0.76);
+const bass = stab(note(db).sound("gm_pizzicato_strings")).accent(stabAccent).velocity(dyn)
+  .hpf(30).lpf(1400).gain(1.2).pan(0.55);
 
 export default song(
   {
